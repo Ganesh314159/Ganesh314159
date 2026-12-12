@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a cosmos of eternity.</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1230; --ink:#eef1ff; --mute:#a3aedb; --rule:#28326a;
+  --crest:#ffb454; --link:#7fd8ff;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f4f6fc; --ink:#10173a; --mute:#4d5a8a; --rule:#cfd6ee; --crest:#c25e00; --link:#1b57c9; color-scheme:light}
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--crest);outline-offset:3px}
+.math{font-family:Spectral,"STIX Two Text","Cambria Math",Georgia,serif;font-style:italic}
+sub{font-size:.62em;line-height:0}
+
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;padding:4rem 6vw}
+#waves{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 10%,transparent 75%)}
+.copy{position:relative;z-index:1;max-width:40rem}
+h1{font:300 clamp(2.7rem,7.5vw,5.2rem)/1.03 Spectral,Georgia,serif;letter-spacing:-.02em}
+.lede{margin-top:1.6rem;max-width:34rem;color:var(--mute)}
+.hint{position:absolute;z-index:1;left:6vw;bottom:1.8rem;font-size:.9rem;color:var(--mute)}
+
+.ticker{border-block:1px solid var(--rule);overflow:hidden;white-space:nowrap;padding:.95rem 0}
+.track{display:inline-flex;animation:slide 70s linear infinite}
+.track span{font-size:1.3rem;color:var(--mute);margin-right:3.5rem}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.ticker{overflow-x:auto}}
+
+main{padding:5rem 6vw 3rem;max-width:72rem}
+h2{font:300 clamp(1.8rem,4vw,2.5rem)/1.15 Spectral,Georgia,serif;margin-bottom:2rem}
+.row{display:grid;grid-template-columns:15rem 1fr 17rem;gap:2rem;align-items:center;padding:1.8rem 0;border-top:1px solid var(--rule)}
+.eq{font-size:1.5rem;line-height:1.3;color:var(--crest)}
+.row h3{font-weight:500;font-size:1.1rem;margin-bottom:.25rem}
+.row p{color:var(--mute);max-width:36rem}
+.demo{display:block;width:100%;height:150px;border:1px solid var(--rule)}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:0 2rem;margin-bottom:4rem}
+.sheet div{padding:1.1rem 0;border-top:1px solid var(--rule)}
+.sheet .math{display:block;font-size:1.35rem;color:var(--crest)}
+.sheet small{color:var(--mute);font-size:.92rem}
+footer{padding:2rem 6vw 3rem;border-top:1px solid var(--rule);color:var(--mute);font-size:.95rem}
+
+@media (max-width:900px){
+  .row{grid-template-columns:1fr;gap:.8rem;align-items:start}
+  .hero{min-height:80vh}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="copy">
+    <!-- ✏️ HEADING: replace the text inside <h1> (and the <title> above) -->
+    <h1>Building a cosmos of eternity.</h1>
+    <!-- ✏️ DESCRIPTION: replace the text inside this paragraph -->
+    <p class="lede">From the void of nothingness, let the quanta's of force emerge. From the sea of wisdom, let the absolute emerge. In this world of chaos, may the waves of eternity guide us. Here it begins, source of ever lasting knowledge.</p>
+  </div>
+  <p class="hint">Move your pointer. It becomes a second wave source.</p>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track math" id="track">
+  <span>∇·E = ρ/ε₀</span><span>∇·B = 0</span><span>∇×E = −∂B/∂t</span><span>∇×B = μ₀J + μ₀ε₀ ∂E/∂t</span>
+  <span>iℏ ∂ψ/∂t = Ĥψ</span><span>ΔxΔp ≥ ℏ/2</span><span>E² = (pc)² + (mc²)²</span><span>G<sub>μν</sub> + Λg<sub>μν</sub> = (8πG/c⁴) T<sub>μν</sub></span>
+  <span>S = k<sub>B</sub> ln Ω</span><span>λ = h/p</span><span>L = T − V</span><span>PV = nRT</span>
+</div></div>
+
+<main>
+  <!-- ✏️ Optional section: edit, duplicate or delete the rows. data-demo picks the animation. -->
+  <h2>Section heading</h2>
+
+  <div class="row">
+    <div class="eq math">L = T − V</div>
+    <div><h3>Classical mechanics</h3><p>A double pendulum obeys simple rules, yet its path never repeats. Add your own note here.</p></div>
+    <canvas class="demo" data-demo="dpend" role="img" aria-label="Animated double pendulum tracing a chaotic path"></canvas>
+  </div>
+  <div class="row">
+    <div class="eq math">∇ × E = −∂B/∂t</div>
+    <div><h3>Electromagnetism</h3><p>A changing magnetic field makes an electric one, and the two carry each other through space as light.</p></div>
+    <canvas class="demo" data-demo="em" role="img" aria-label="Animated electromagnetic wave with perpendicular electric and magnetic fields"></canvas>
+  </div>
+  <div class="row">
+    <div class="eq math">iℏ ∂ψ/∂t = Ĥψ</div>
+    <div><h3>Quantum mechanics</h3><p>A particle in a box, prepared in two energy states at once. Its probability sloshes back and forth.</p></div>
+    <canvas class="demo" data-demo="qm" role="img" aria-label="Animated probability density of a particle in a box"></canvas>
+  </div>
+  <div class="row">
+    <div class="eq math">G<sub>μν</sub> = (8πG/c⁴) T<sub>μν</sub></div>
+    <div><h3>General relativity</h3><p>Curved spacetime makes an elliptical orbit rotate a little each lap. This is exaggerated, but Mercury does it too.</p></div>
+    <canvas class="demo" data-demo="orb" role="img" aria-label="Animated precessing orbit around a star"></canvas>
+  </div>
+  <div class="row">
+    <div class="eq math">S = k<sub>B</sub> ln Ω</div>
+    <div><h3>Statistical mechanics</h3><p>Gas particles bounce around with a spread of speeds. Warmer particles are drawn in amber, cooler ones in blue.</p></div>
+    <canvas class="demo" data-demo="gas" role="img" aria-label="Animated gas particles bouncing in a box"></canvas>
+  </div>
+  <div class="row">
+    <div class="eq math">N = N<sub>0</sub>e<sup>−λt</sup></div>
+    <div><h3>Radioactive decay</h3><p>Each nucleus decays at a random moment, but together they trace a smooth exponential curve.</p></div>
+    <canvas class="demo" data-demo="dec" role="img" aria-label="Animated radioactive decay of a grid of nuclei and the decay curve"></canvas>
+  </div>
+</main>
+
+<main style="padding-top:0">
+  <h2>Equation sheet</h2>
+  <div class="sheet">
+    <div><span class="math">F = ma</span><small>Newton’s second law</small></div>
+    <div><span class="math">F = Gm<sub>1</sub>m<sub>2</sub>/r²</span><small>Newtonian gravity</small></div>
+    <div><span class="math">PV = nRT</span><small>Ideal gas law</small></div>
+    <div><span class="math">n<sub>1</sub> sin θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub></span><small>Snell’s law</small></div>
+    <div><span class="math">∇·E = ρ/ε₀</span><small>Gauss’s law</small></div>
+    <div><span class="math">∇·B = 0</span><small>No magnetic monopoles</small></div>
+    <div><span class="math">F = q(E + v × B)</span><small>Lorentz force</small></div>
+    <div><span class="math">∇×B = μ₀J + μ₀ε₀ ∂E/∂t</span><small>Ampère–Maxwell law</small></div>
+    <div><span class="math">E = hν</span><small>Planck relation</small></div>
+    <div><span class="math">λ = h/p</span><small>de Broglie wavelength</small></div>
+    <div><span class="math">ΔxΔp ≥ ℏ/2</span><small>Heisenberg uncertainty</small></div>
+    <div><span class="math">E² = (pc)² + (mc²)²</span><small>Energy–momentum relation</small></div>
+  </div>
+</main>
+
+<footer>
+  <!-- ✏️ Replace the link with your own GitHub profile -->
+  <a href="https://github.com/Ganesh314159">Built using AI by github.com/Ganesh314159</a>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mq=matchMedia('(prefers-color-scheme: light)'), pal={}, up, dn, amp;
+  function theme(){
+    var light=mq.matches, s=getComputedStyle(document.documentElement);
+    ['crest','link','ink','mute','rule'].forEach(function(n){pal[n]=s.getPropertyValue('--'+n).trim();});
+    up=light?[194,94,0]:[255,180,84]; dn=light?[27,87,201]:[70,140,255]; amp=light?120:170;
+  }
+  theme(); mq.addEventListener('change',theme);
+
+  /* equation ticker: duplicate the list so the loop is seamless */
+  var tr=document.getElementById('track'); tr.innerHTML+=tr.innerHTML;
+
+  /* hero: two-source interference (ripple tank) */
+  var c=document.getElementById('waves'), ctx=c.getContext('2d');
+  var S=5,w,h,img,t=0,k=.42,mx=.72,my=.5,tx=.72,ty=.5;
+  function size(){
+    var r=c.getBoundingClientRect(); w=Math.ceil(r.width/S); h=Math.ceil(r.height/S);
+    c.width=w; c.height=h; img=ctx.createImageData(w,h); draw();
+  }
+  function draw(){
+    var d=img.data,ax=w*.28,ay=h*.5,bx=mx*w,by=my*h,i=0;
+    for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+      var r1=Math.hypot(x-ax,y-ay),r2=Math.hypot(x-bx,y-by);
+      var v=(Math.sin(r1*k-t)/(1+r1*.012)+Math.sin(r2*k-t)/(1+r2*.012))/2, col=v>0?up:dn;
+      d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=Math.min(255,v*v*amp*2.2);i+=4;
+    }
+    ctx.putImageData(img,0,0);
+  }
+  function frame(){mx+=(tx-mx)*.06;my+=(ty-my)*.06;t+=.05;draw();requestAnimationFrame(frame);}
+  document.querySelector('.hero').addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width; ty=(e.clientY-r.top)/r.height;
+    if(reduce){mx=tx;my=ty;draw();}
+  });
+  addEventListener('resize',size); size(); if(!reduce)requestAnimationFrame(frame);
+
+  /* topic demos */
+  function trail(c,pts,col,lw){
+    c.strokeStyle=col;c.lineWidth=lw;
+    for(var i=1;i<pts.length;i++){c.globalAlpha=i/pts.length*.8;c.beginPath();c.moveTo(pts[i-1][0],pts[i-1][1]);c.lineTo(pts[i][0],pts[i][1]);c.stroke();}
+    c.globalAlpha=1;
+  }
+  function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.2832);c.fill();}
+  var demos={
+    dpend:function(c,W,H,t,s){
+      if(!s.a1){s.a1=2.2;s.a2=2.6;s.w1=s.w2=0;s.tr=[];s.l=t;}
+      var dt=Math.min(.05,t-s.l),n=6,h=dt/n,g=9.81;s.l=t;
+      for(var i=0;i<n;i++){
+        var d=s.a1-s.a2,den=3-Math.cos(2*d),
+        al1=(-3*g*Math.sin(s.a1)-g*Math.sin(s.a1-2*s.a2)-2*Math.sin(d)*(s.w2*s.w2+s.w1*s.w1*Math.cos(d)))/den,
+        al2=(2*Math.sin(d)*(2*s.w1*s.w1+2*g*Math.cos(s.a1)+s.w2*s.w2*Math.cos(d)))/den;
+        s.w1+=al1*h;s.w2+=al2*h;s.a1+=s.w1*h;s.a2+=s.w2*h;
+      }
+      var L=H*.21,ox=W/2,oy=H*.45,x1=ox+L*Math.sin(s.a1),y1=oy+L*Math.cos(s.a1),x2=x1+L*Math.sin(s.a2),y2=y1+L*Math.cos(s.a2);
+      s.tr.push([x2,y2]);if(s.tr.length>140)s.tr.shift();
+      trail(c,s.tr,pal.crest,2);
+      c.strokeStyle=pal.mute;c.lineWidth=1.5;c.beginPath();c.moveTo(ox,oy);c.lineTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+      dot(c,ox,oy,3,pal.mute);dot(c,x1,y1,5,pal.link);dot(c,x2,y2,5,pal.crest);
+    },
+    em:function(c,W,H,t){
+      var m=H/2,A=H*.3,k=.045,ph=t*3,x,s;
+      c.lineWidth=1;c.strokeStyle=pal.rule;c.beginPath();c.moveTo(0,m);c.lineTo(W,m);c.stroke();
+      c.lineWidth=2;c.strokeStyle=pal.crest;c.beginPath();
+      for(x=0;x<=W;x+=3){var y=m-A*Math.sin(k*x-ph);x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+      c.strokeStyle=pal.link;c.beginPath();
+      for(x=0;x<=W;x+=3){s=Math.sin(k*x-ph);var px=x+s*A*.55,py=m+s*A*.3;x?c.lineTo(px,py):c.moveTo(px,py);}c.stroke();
+    },
+    qm:function(c,W,H,t){
+      var x0=14,L=W-28,base=H-14,top=14;
+      c.strokeStyle=pal.mute;c.lineWidth=1.5;c.beginPath();c.moveTo(x0,top);c.lineTo(x0,base);c.lineTo(x0+L,base);c.lineTo(x0+L,top);c.stroke();
+      c.beginPath();c.moveTo(x0,base);
+      for(var i=0;i<=L;i+=2){var u=i/L,a=Math.sin(Math.PI*u),b=Math.sin(2*Math.PI*u),d=.5*(a*a+b*b+2*a*b*Math.cos(3.5*t));c.lineTo(x0+i,base-d*(base-top)*.62);}
+      c.strokeStyle=pal.crest;c.lineWidth=2;c.stroke();
+      c.lineTo(x0+L,base);c.closePath();c.globalAlpha=.25;c.fillStyle=pal.link;c.fill();c.globalAlpha=1;
+    },
+    orb:function(c,W,H,t,s){
+      var e=.55,p=H*.19,x,y;
+      function step(dt){s.th+=dt*1.4*Math.pow(1+e*Math.cos(s.th*.9),2);var r=p/(1+e*Math.cos(s.th*.9));s.x=W/2+r*Math.cos(s.th);s.y=H/2+r*Math.sin(s.th);s.tr.push([s.x,s.y]);if(s.tr.length>260)s.tr.shift();}
+      if(!s.tr){s.tr=[];s.th=0;s.l=t;for(var i=0;i<300;i++)step(.03);}
+      step(Math.min(.05,t-s.l));s.l=t;
+      trail(c,s.tr,pal.link,1.5);
+      c.globalAlpha=.25;dot(c,W/2,H/2,11,pal.crest);c.globalAlpha=1;dot(c,W/2,H/2,5,pal.crest);dot(c,s.x,s.y,3.5,pal.ink);
+    },
+    gas:function(c,W,H,t,s){
+      if(!s.p){s.p=[];s.l=t;for(var i=0;i<55;i++){var a=Math.random()*6.2832,v=Math.sqrt(-2*Math.log(1-Math.random()))*45;s.p.push({x:Math.random()*W,y:Math.random()*H,vx:v*Math.cos(a),vy:v*Math.sin(a),v:v});}}
+      var dt=Math.min(.05,t-s.l);s.l=t;
+      c.strokeStyle=pal.mute;c.lineWidth=1.5;c.strokeRect(2,2,W-4,H-4);
+      s.p.forEach(function(q){
+        q.x+=q.vx*dt;q.y+=q.vy*dt;
+        if(q.x<5||q.x>W-5){q.vx*=-1;q.x=Math.max(5,Math.min(W-5,q.x));}
+        if(q.y<5||q.y>H-5){q.vy*=-1;q.y=Math.max(5,Math.min(H-5,q.y));}
+        dot(c,q.x,q.y,3,q.v>60?pal.crest:pal.link);
+      });
+    },
+    dec:function(c,W,H,t,s){
+      var T=7,lam=.5,cols=12,rows=6,N=72,i,ct=t%T,cyc=Math.floor(t/T);
+      if(s.cyc!==cyc){s.cyc=cyc;s.d=[];for(i=0;i<N;i++)s.d.push(-Math.log(1-Math.random())/lam);}
+      var cell=Math.min(W*.5/cols,(H-20)/rows),alive=0;
+      for(i=0;i<N;i++){
+        var on=s.d[i]>ct;if(on)alive++;
+        c.globalAlpha=on?1:.25;dot(c,12+(i%cols+.5)*cell,10+(Math.floor(i/cols)+.5)*cell,cell*.28,on?pal.crest:pal.mute);
+      }
+      c.globalAlpha=1;
+      var x0=W*.58,cw=W*.38,ch=H-28,base=H-14;
+      c.strokeStyle=pal.mute;c.lineWidth=1.5;c.beginPath();c.moveTo(x0,14);c.lineTo(x0,base);c.lineTo(x0+cw,base);c.stroke();
+      c.strokeStyle=pal.link;c.lineWidth=2;c.beginPath();
+      for(i=0;i<=40;i++){var yy=base-ch*Math.exp(-lam*T*i/40);i?c.lineTo(x0+cw*i/40,yy):c.moveTo(x0,yy);}c.stroke();
+      dot(c,x0+cw*ct/T,base-ch*alive/N,4,pal.crest);
+    }
+  };
+  document.querySelectorAll('canvas[data-demo]').forEach(function(cv){
+    var f=demos[cv.dataset.demo],cx=cv.getContext('2d'),W,H,vis=false,run=false,s={};
+    function fit(){var d=devicePixelRatio||1,r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);}
+    function tick(ts){
+      if(!vis){run=false;return;}
+      cx.clearRect(0,0,W,H);f(cx,W,H,reduce?2.5:ts/1000,s);
+      if(reduce)run=false;else requestAnimationFrame(tick);
+    }
+    function go(){if(!run){run=true;requestAnimationFrame(tick);}}
+    fit();addEventListener('resize',function(){fit();go();});
+    new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)go();}).observe(cv);
+  });
+})();
+</script>
+</body>
+</html>
